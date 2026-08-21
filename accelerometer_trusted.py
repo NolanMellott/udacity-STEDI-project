@@ -30,19 +30,19 @@ DEFAULT_DATA_QUALITY_RULESET = """
 CustomerTrusted_node1787245655031 = glueContext.create_dynamic_frame.from_catalog(database="stedi", table_name="customer_trusted", transformation_ctx="CustomerTrusted_node1787245655031")
 
 # Script generated for node Accelerometer Landing
-AccelerometerLanding_node1787245655676 = glueContext.create_dynamic_frame.from_catalog(database="stedi", table_name="accelerometer_landing", transformation_ctx="AccelerometerLanding_node1787245655676")
+AccelerometerLanding_node1787277761753 = glueContext.create_dynamic_frame.from_options(format_options={"multiLine": "false"}, connection_type="s3", format="json", connection_options={"paths": ["s3://nol-mell/accelerometer/landing/"], "recurse": True}, transformation_ctx="AccelerometerLanding_node1787277761753")
 
 # Script generated for node SQL Query
-SqlQuery2629 = '''
+SqlQuery2669 = '''
 select * from cust join accel on cust.email = accel.user;
 '''
-SQLQuery_node1787270613409 = sparkSqlQuery(glueContext, query = SqlQuery2629, mapping = {"cust":CustomerTrusted_node1787245655031, "accel":AccelerometerLanding_node1787245655676}, transformation_ctx = "SQLQuery_node1787270613409")
+SQLQuery_node1787270613409 = sparkSqlQuery(glueContext, query = SqlQuery2669, mapping = {"cust":CustomerTrusted_node1787245655031, "accel":AccelerometerLanding_node1787277761753}, transformation_ctx = "SQLQuery_node1787270613409")
 
 # Script generated for node Drop Unwanted Rows
-SqlQuery2628 = '''
+SqlQuery2668 = '''
 select user, timestamp, x, y, z from myDataSource;
 '''
-DropUnwantedRows_node1787246122347 = sparkSqlQuery(glueContext, query = SqlQuery2628, mapping = {"myDataSource":SQLQuery_node1787270613409}, transformation_ctx = "DropUnwantedRows_node1787246122347")
+DropUnwantedRows_node1787246122347 = sparkSqlQuery(glueContext, query = SqlQuery2668, mapping = {"myDataSource":SQLQuery_node1787270613409}, transformation_ctx = "DropUnwantedRows_node1787246122347")
 
 # Script generated for node Acceleromoter Trusted
 EvaluateDataQuality().process_rows(frame=DropUnwantedRows_node1787246122347, ruleset=DEFAULT_DATA_QUALITY_RULESET, publishing_options={"dataQualityEvaluationContext": "EvaluateDataQuality_node1787245638351", "enableDataQualityResultsPublishing": True}, additional_options={"dataQualityResultsPublishing.strategy": "BEST_EFFORT", "observations.scope": "ALL"})

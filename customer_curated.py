@@ -22,18 +22,18 @@ job.init(args['JOB_NAME'], args)
 CustomerTrusted_node1787245655031 = glueContext.create_dynamic_frame.from_catalog(database="stedi", table_name="customer_trusted", transformation_ctx="CustomerTrusted_node1787245655031")
 
 # Script generated for node Accelerometer Landing
-AccelerometerLanding_node1787245655676 = glueContext.create_dynamic_frame.from_catalog(database="stedi", table_name="accelerometer_landing", transformation_ctx="AccelerometerLanding_node1787245655676")
+AccelerometerLanding_node1787245655676 = glueContext.create_dynamic_frame.from_catalog(database="stedi", table_name="accelerometer_trusted", transformation_ctx="AccelerometerLanding_node1787245655676")
 
 # Script generated for node Inner Join
 InnerJoin_node1787245724038 = Join.apply(frame1=CustomerTrusted_node1787245655031, frame2=AccelerometerLanding_node1787245655676, keys1=["email"], keys2=["user"], transformation_ctx="InnerJoin_node1787245724038")
 
 # Script generated for node Drop Fields and Duplicates
-SqlQuery2459 = '''
+SqlQuery2477 = '''
 select distinct customername, email, phone, birthday, serialnumber, registrationdate,
 lastupdatedate, sharewithresearchasofdate, sharewithpublicasofdate, sharewithfriendsasofdate
 from myDataSource;
 '''
-DropFieldsandDuplicates_node1787246122347 = sparkSqlQuery(glueContext, query = SqlQuery2459, mapping = {"myDataSource":InnerJoin_node1787245724038}, transformation_ctx = "DropFieldsandDuplicates_node1787246122347")
+DropFieldsandDuplicates_node1787246122347 = sparkSqlQuery(glueContext, query = SqlQuery2477, mapping = {"myDataSource":InnerJoin_node1787245724038}, transformation_ctx = "DropFieldsandDuplicates_node1787246122347")
 
 # Script generated for node Customer Curated
 CustomerCurated_node1787246369453 = glueContext.getSink(path="s3://nol-mell/customer/curated/", connection_type="s3", updateBehavior="UPDATE_IN_DATABASE", partitionKeys=[], enableUpdateCatalog=True, transformation_ctx="CustomerCurated_node1787246369453")
