@@ -9,15 +9,6 @@ brings for Big Data Analytics.
 
 # Overview
 
-The following are the complete step-by-step tasks I did to update the data from its previous version:
-
-1. Download customer, accelerometer, and step trainer data from the zip file.
-2. Fix the formatting error and incomplete files. We call this the complete & cleaned data.
-3. Upload the complete & cleaned data to AWS Glue.
-4. Reduce the number of data points but do it smartly. Keep only relevant data.
-5. Redo the project with the new data.
-6. Record issues met and their solutions.
-
 The files in this repository are the files I needed to submit to Udacity for the project. The .png files are screenshots of AWS Athena queries and can be disregarded.
 The .sql files create the tables needed to perform the AWS Glue jobs outlined in the .py files. The .py files, of course, being the AWS Glue scripts used to execute the data
 pipeline within AWS, 
